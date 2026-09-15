@@ -5,7 +5,7 @@ public class GameplayRoot : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _levelTitle;
     [SerializeField] private GamemodeWindowRoot _gamemodeWindow;
-    [SerializeField] private ComplitionWindowRoot _complitionWindow;
+    [SerializeField] private DefaultWindowRoot _complitionWindow;
     [SerializeField] private MenuRoot _menuRoot;
 
     private void Start()
@@ -28,7 +28,6 @@ public class GameplayRoot : MonoBehaviour
     private void ComposeInterface(DefaultGamemode gamemode)
     {
         _gamemodeWindow.SetGamemode(gamemode);
-        _complitionWindow.SetGamemode(gamemode);
         _gamemodeWindow.Compose();
         _complitionWindow.Compose();
         _menuRoot.Compose();

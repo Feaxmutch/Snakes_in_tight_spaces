@@ -1,7 +1,6 @@
 using UnityEngine;
 using ViewModel;
 using System.Collections.Generic;
-using System;
 
 public class MenuRoot : MonoBehaviour
 {
@@ -11,7 +10,6 @@ public class MenuRoot : MonoBehaviour
 
     public void Compose()
     {
-        MenuVM menuVM = new();
         List<IWindowVM> windowsViewModels = new();
 
         foreach (var root in _roots)
@@ -28,8 +26,6 @@ public class MenuRoot : MonoBehaviour
                 windowsViewModels.Add(root.BaseViewModel);
             }
         }
-
-        menuVM.Initialize(windowsViewModels.ToArray());
     }
 
     public void SetAdditionalWindows(BaseWindowRoot[] windows)

@@ -13,6 +13,7 @@ namespace Model
         public event Action Paused;
         public event Action Unpaused;
         public event Action Ended;
+        public event Action Completed;
 
         public bool IsPaused { get; private set; }
 
@@ -38,6 +39,12 @@ namespace Model
         {
             IsPaused = true;
             Ended?.Invoke();
+        }
+
+        public void Complete()
+        {
+            Completed?.Invoke();
+            End();
         }
 
         public virtual void OnFrameUpdated(float deltaTime) { }

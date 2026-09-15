@@ -16,4 +16,10 @@ public class LevelActionV : ButtonActionV
 
         LevelSelector.Instance.SelectLevel(_levelIndex);
     }
+
+    public override bool CanPerform()
+    {
+        int lastIndex = SaveService.Instance.Profile.LevelRecords.Count - 1;
+        return _levelIndex <= lastIndex && _levelIndex >= 0;
+    }
 }

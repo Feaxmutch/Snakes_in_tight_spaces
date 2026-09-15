@@ -1,16 +1,12 @@
-using System;
 using UnityEngine;
-using ViewModel;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
-public class ButtonV : MonoBehaviour, IButton
+public class ButtonV : MonoBehaviour
 {
     [SerializeField] private ButtonActionV[] _buttonActions;
 
     private Button _button;
-
-    public event Action<IButtonAction[]> Clicked;
 
     private void Awake()
     {
@@ -19,12 +15,12 @@ public class ButtonV : MonoBehaviour, IButton
 
     private void OnEnable()
     {
-         _button.onClick.AddListener(InvokeClick);
+         _button.onClick.AddListener(OnClick);
     }
 
     private void OnDisable()
     {
-        _button.onClick.RemoveListener(InvokeClick);
+        _button.onClick.RemoveListener(OnClick);
     }
 
     public void SetInteractable(bool value)
@@ -32,8 +28,32 @@ public class ButtonV : MonoBehaviour, IButton
         _button.interactable = value;
     }
 
-    private void InvokeClick()
+    private void OnClick()
     {
-        Clicked?.Invoke(_buttonActions);
+        if (CanPerform() == false)
+        {
+            return;
+        }
+
+        foreach (var action in _buttonActions)
+        {
+            action.Perform();
+        }
+    }
+
+    private bool CanPerform()
+    {
+        bool isInteractble = true;
+
+        foreach (var action in _buttonActions)
+        {
+            if (action.CanPerform() == false)
+            {
+                isInteractble = false;
+            }
+        }
+
+        _button.interactable = isInteractble;
+        return isInteractble;
     }
 }

@@ -11,4 +11,11 @@ public class NextLevelActionV : ButtonActionV
 
         LevelSelector.Instance.NextLevel();
     }
+
+    public override bool CanPerform()
+    {
+        int lastOpenedLevel = SaveService.Instance.Profile.LevelRecords.Count - 1;
+        int currentLevel = LevelSelector.Instance.LevelIndex;
+        return currentLevel < lastOpenedLevel;
+    }
 }

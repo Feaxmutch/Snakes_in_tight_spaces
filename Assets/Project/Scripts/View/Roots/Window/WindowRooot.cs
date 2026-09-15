@@ -5,7 +5,6 @@ using ViewModel;
 public abstract class WindowRooot<VM, V> : BaseWindowRoot where VM : WindowVM, new() where V : WindowV
 {
     [SerializeField] private bool _isVisibleOnStart;
-    [SerializeField] private ButtonV[] _buttons;
     [SerializeField] private GlobalEvent[] _showEvents;
     [SerializeField] private GlobalEvent[] _hideEvents;
 
@@ -35,7 +34,7 @@ public abstract class WindowRooot<VM, V> : BaseWindowRoot where VM : WindowVM, n
 
     protected virtual void InitViewModel()
     {
-        ViewModel.Init(_buttons, _isVisibleOnStart);
+        ViewModel.Init(_isVisibleOnStart);
 
         if (_showEvents == null)
         {

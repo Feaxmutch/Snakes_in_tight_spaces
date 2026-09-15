@@ -2,7 +2,6 @@ using Model;
 using UnityEngine;
 using ViewModel;
 using System;
-using Other;
 using System.Linq;
 
 public class LevelSelector : BootstrapComponent<LevelSelector>, ILevelSelector
@@ -16,6 +15,8 @@ public class LevelSelector : BootstrapComponent<LevelSelector>, ILevelSelector
     public LevelData CurrentLevel => _levelList.Levels[_selectedIndex];
 
     public bool IsLastLevel => _selectedIndex == Array.IndexOf(_levelList.Levels, _levelList.Levels.Last());
+
+    public int LevelIndex => _selectedIndex;
 
     protected override void Awake()
     {

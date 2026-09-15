@@ -55,7 +55,7 @@ public class SnakeHeadV : EntityV
 
     private void CreateHat()
     {
-        int hatID = PlayerProfileV.Instance.Profile.HatID;
+        int hatID = SaveService.Instance.Profile.HatID;
         HatV hat = Instantiate(HatsSelector.Instance.GetPrefab(hatID), transform.position, transform.rotation);
         hat.transform.SetParent(transform);
     }

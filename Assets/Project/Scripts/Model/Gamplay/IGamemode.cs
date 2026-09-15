@@ -8,6 +8,7 @@ namespace Model
         event Action Paused;
         event Action Unpaused;
         event Action Ended;
+        event Action Completed;
 
         bool IsPaused { get; }
 

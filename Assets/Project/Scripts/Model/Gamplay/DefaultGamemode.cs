@@ -17,7 +17,7 @@ namespace Model
 
                 if (GetSnakes().Count <= default(int))
                 {
-                    End();
+                    Complete();
                 }
             }
         }
