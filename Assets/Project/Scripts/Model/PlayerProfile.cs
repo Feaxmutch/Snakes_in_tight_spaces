@@ -5,6 +5,7 @@ using Other;
 
 namespace Model
 {
+    [Serializable]
     public class PlayerProfile : IPlayerProfile
     {
         private List<int> _levelRecords = new();
@@ -31,11 +32,26 @@ namespace Model
             HatID = ID;
         }
 
+        public void InitLevelRecords(IReadOnlyList<int> levelRecords)
+        {
+            _levelRecords = new(levelRecords);
+        }
+
+        public void UnlockNextLevel()
+        {
+            _levelRecords.Add(0);
+        }
+
+        public void SetRecord(int id, int score)
+        {
+            _levelRecords[id] = score;
+        }
+
         private void SetDefault()
         {
             HatID = 0;
             _levelRecords.Clear();
-            _levelRecords.Add(0);
+            UnlockNextLevel();
         }
     }
 }

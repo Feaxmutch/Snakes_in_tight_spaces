@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Model
 {
     public interface IPlayerProfile
@@ -7,5 +9,9 @@ namespace Model
         int HatID { get; }
 
         int Score { get; }
+
+        IReadOnlyList<int> LevelRecords { get; }
+
+        int LastOpenedLevel { get; }
     }
 }
