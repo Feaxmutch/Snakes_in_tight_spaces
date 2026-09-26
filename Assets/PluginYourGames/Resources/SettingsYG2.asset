@@ -15,7 +15,7 @@ MonoBehaviour:
   Authorization:
     playerPhotoSize: 1
     authorized: 1
-    playerName: Player current
+    playerName: feaxmutch
     uniqueID: 000
     playerPhoto: demo image
     payingStatus: 0
@@ -186,7 +186,7 @@ MonoBehaviour:
     skipInterAdvAfterReward: 0
     labelAdvSimLabel: 0
   Storage:
-    saveLocal: 0
+    saveLocal: 1
     saveCloud: 1
     flush: 0
   Basic:
