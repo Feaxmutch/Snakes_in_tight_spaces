@@ -13,17 +13,19 @@ namespace Model
         
         public void Initialize(Array2d<GridObject> objects)
         {
-            _objects = new(objects.LengthX, objects.LengthY);
+            _objects = new(new Vector2Int(objects.LengthX, objects.LengthY));
+            _objects.EnsureIndexInRange(new(objects.LengthX - 1, objects.LengthY - 1));
 
             for (int x = 0; x < objects.LengthX; x++)
             {
                 for (int y = 0; y < objects.LengthY; y++)
                 {
-                    _objects[x, y] = new();
+                    Vector2Int position = new(x, y);
+                    _objects[position] = new();
 
                     if (objects[x, y] != null)
                     {
-                        _objects[x, y].Add(objects[x, y]);
+                        _objects[position].Add(objects[x, y]);
                         InitObject(objects[x, y]);
                     }
                 }
@@ -32,13 +34,15 @@ namespace Model
 
         public void StartObjects()
         {
-            for (int x = 0; x < _objects.PositiveLengthX; x++)
+            for (int x = 0; x <= _objects.MaxIndex.X; x++)
             {
-                for (int y = 0; y < _objects.PositiveLengthY; y++)
+                for (int y = 0; y <= _objects.MaxIndex.Y; y++)
                 {
-                    for (int z = 0; z < _objects[x, y].Count; z++)
+                    Vector2Int position = new(x, y);
+
+                    for (int z = 0; z < _objects[position].Count; z++)
                     {
-                        _objects[x, y][z]?.OnStart();
+                        _objects[position][z]?.OnStart();
                     }
                 }
             }
@@ -48,15 +52,11 @@ namespace Model
         {
             if (_objects.IsInRange(position) == false)
             {
-                _objects.CorrectLength(position);
+                _objects.EnsureIndexInRange(position);
+                FillNulls();
             }
 
-            if (_objects[position.X, position.Y] == null)
-            {
-                _objects[position.X, position.Y] = new();
-            }
-
-            bool containsSolid = _objects[position.X, position.Y].Any(obj => obj.IsSolid);
+            bool containsSolid = _objects[position].Any(obj => obj.IsSolid);
             return (gridObject.IsSolid && containsSolid) == false;
         }
 
@@ -75,7 +75,7 @@ namespace Model
 
             if (CanBePlaced(gridObject, position))
             {
-                _objects[position.X, position.Y].Add(gridObject);
+                _objects[position].Add(gridObject);
                 gridObject.OnStart();
                 gridObject.PositionChanging += MoveObject;
             }
@@ -87,7 +87,7 @@ namespace Model
             {
                 Vector2Int index = GetObjectPosition(gridObject);
                 gridObject.PositionChanging -= MoveObject;
-                _objects[index.X, index.Y].Remove(gridObject);
+                _objects[index].Remove(gridObject);
                 ObjectRemoved?.Invoke();
             }
         }
@@ -108,20 +108,16 @@ namespace Model
         {
             if (_objects.IsInRange(position) == false)
             {
-                _objects.CorrectLength(position);
+                _objects.EnsureIndexInRange(position);
+                FillNulls();
             }
 
-            if (_objects[position.X, position.Y] == null)
-            {
-                _objects[position.X, position.Y] = new();
-            }
-
-            return _objects[position.X, position.Y].ToArray();
+            return _objects[position].ToArray();
         }
 
         public List<T> GetObjectsOfType<T>() where T : GridObject
         {
-            var cellsWithType = _objects.GetAll().Where(cell => cell.Where(obj => obj is T).Count() > 0).ToList();
+            var cellsWithType = _objects.GetAll().Where(cell => cell.Count(obj => obj is T) > 0).ToList();
             List<T> result = new();
 
             foreach (var cell in cellsWithType)
@@ -137,8 +133,24 @@ namespace Model
             if (CanBePlaced(gridObject, position))
             {
                 Vector2Int previousPosition = GetObjectPosition(gridObject);
-                _objects[previousPosition.X, previousPosition.Y].Remove(gridObject);
-                _objects[position.X, position.Y].Add(gridObject);
+                _objects[previousPosition].Remove(gridObject);
+                _objects[position].Add(gridObject);
+            }
+        }
+
+        private void FillNulls()
+        {
+            for (int y = _objects.MinIndex.Y; y <= _objects.MaxIndex.Y; y++)
+            {
+                for (int x = _objects.MinIndex.X; x <= _objects.MaxIndex.X; x++)
+                {
+                    Vector2Int index = new(x, y);
+
+                    if (_objects[index] == null)
+                    {
+                        _objects[index] = new();
+                    }
+                }
             }
         }
 
