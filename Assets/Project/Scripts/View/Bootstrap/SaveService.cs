@@ -50,7 +50,6 @@ public class SaveService : BootstrapComponent<SaveService>
     private void OnDefaultSaves()
     {
         _profile = new(YG2.player.name);
-        //YG2.SaveProgress();
     }
 
     private void OnGetSdk()
