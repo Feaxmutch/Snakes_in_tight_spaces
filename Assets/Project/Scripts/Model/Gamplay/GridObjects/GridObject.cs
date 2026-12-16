@@ -3,7 +3,7 @@ using Other;
 
 namespace Model
 {
-    public abstract class GridObject
+    public abstract class GridObject : IGridObject
     {
         public event Action Destroyed;
         public event Action<GridObject, Vector2Int> PositionChanging;
