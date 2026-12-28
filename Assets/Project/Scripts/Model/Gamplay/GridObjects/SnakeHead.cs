@@ -14,10 +14,13 @@ namespace Model
         private bool _isInExit;
 
         public event Action<SnakeBody> Growed;
+        public event Action AllMoved;
 
         public SnakeHead() : base() { }
 
         public float Speed { get; private set; }
+
+        public IReadOnlyList<IGridObject> Bodies => _bodyes;
 
         public void Initialize(float speed, List<SnakeBody> snakeBodies)
         {
@@ -80,6 +83,7 @@ namespace Model
         
             SetPosition(nextPosition);
             MoveBodyes(nextPosition);
+            AllMoved?.Invoke();
 
             if (isEatedApple)
             {
