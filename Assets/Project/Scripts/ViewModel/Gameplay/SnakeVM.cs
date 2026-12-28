@@ -9,7 +9,7 @@ namespace ViewModel
 {
     public class SnakeVM : EntityVM
     {
-        private readonly ReactiveValue<Quaternion> _rotation =new(Quaternion.LookRotation(Vector3.right));
+        private readonly ReactiveValue<Quaternion> _rotation = new(Quaternion.LookRotation(Vector3.right));
 
         private float _eleapsedTime = 0f;
         private SnakeHead _head;
@@ -50,21 +50,20 @@ namespace ViewModel
 
         private void HandleMouseInput()
         {
-            if (_userInput.IsMouseHold)
-            {
-                if (_isPatching == false)
-                {
-                    if (RoundMousePosition() == _head.GetPosition())
-                    {
-                        _isPatching = true;
-                        return;
-                    }
-                }
-            }
-            else
+            if (_userInput.IsMouseHold == false)
             {
                 _isPatching = false;
                 return;
+            }
+
+            if (_isPatching)
+            {
+                return;
+            }
+
+            if (RoundMousePosition() == _head.GetPosition())
+            {
+                _isPatching = true;
             }
         }
 
@@ -94,7 +93,6 @@ namespace ViewModel
             {
                 _rotation.Value = Quaternion.LookRotation(new Vector3(lookVector.x, 0, lookVector.y));
             }
-            
         }
     }
 }
