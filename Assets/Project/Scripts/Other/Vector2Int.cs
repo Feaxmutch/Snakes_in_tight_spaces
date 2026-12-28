@@ -41,6 +41,11 @@ namespace Other
             return new Vector2(X, Y);
         }
 
+        public Vector3 ToUnityXZ(float y)
+        {
+            return new Vector3(X, y, Y);
+        }
+
         public static float Distance(Vector2Int a, Vector2Int b)
         {
             float num = a.X - b.X;
